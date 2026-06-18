@@ -1,0 +1,424 @@
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* ──────────── CSS VARIABLES (Light) ──────────── */
+:root{
+    --bg:#f0f2f5;
+    --container-bg:#ffffff;
+    --text:#1a1a2e;
+    --shadow:rgba(0,0,0,0.12);
+    --li-bg:#f8f9fb;
+    --li-border:#e8eaed;
+    --input-border:#d1d5db;
+    --input-focus:#6c63ff;
+    --completed-color:#a0aec0;
+    --button-bg:#6c63ff;
+    --button-text:#ffffff;
+    --delete-bg:#ff4757;
+    --accent:#6c63ff;
+    --accent-light:#ede9ff;
+    --category-work:#3b82f6;
+    --category-personal:#10b981;
+    --category-shopping:#f59e0b;
+    --category-health:#ef4444;
+    --category-other:#8b5cf6;
+    --tag-bg:#ede9ff;
+    --tag-text:#6c63ff;
+    --overdue:#ff4757;
+    --due-soon:#f59e0b;
+    --search-highlight:#fff3cd;
+}
+
+/* ──────────── CSS VARIABLES (Dark) ──────────── */
+body.dark{
+    --bg:#0d0d1a;
+    --container-bg:#16162a;
+    --text:#e8e8f0;
+    --shadow:rgba(0,0,0,0.5);
+    --li-bg:#1e1e35;
+    --li-border:#2a2a45;
+    --input-border:#3a3a5c;
+    --completed-color:#555570;
+    --button-bg:#6c63ff;
+    --button-text:#ffffff;
+    --delete-bg:#ff4757;
+    --accent:#8b85ff;
+    --accent-light:#1e1e35;
+    --tag-bg:#2a2a45;
+    --tag-text:#8b85ff;
+    --search-highlight:#2a2600;
+}
+
+/* ──────────── BASE ──────────── */
+body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:30px 16px;
+    transition:background 0.3s ease,color 0.3s ease;
+}
+
+.container{
+    background:var(--container-bg);
+    padding:28px 24px;
+    width:100%;
+    max-width:520px;
+    border-radius:16px;
+    box-shadow:0 4px 24px var(--shadow);
+    transition:background 0.3s ease,box-shadow 0.3s ease;
+}
+
+/* ──────────── HEADER ──────────── */
+.header-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:1.5rem;
+    font-weight:700;
+    letter-spacing:-0.3px;
+}
+
+.theme-toggle{
+    background:var(--accent-light);
+    color:var(--accent);
+    border:none;
+    border-radius:50%;
+    width:38px;
+    height:38px;
+    font-size:17px;
+    line-height:1;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background 0.3s;
+}
+
+/* ──────────── SEARCH ──────────── */
+.search-box{
+    position:relative;
+    margin-bottom:14px;
+}
+
+.search-box input{
+    width:100%;
+    padding:10px 14px 10px 38px;
+    border:1.5px solid var(--input-border);
+    border-radius:10px;
+    background:var(--container-bg);
+    color:var(--text);
+    font-size:0.9rem;
+    transition:border-color 0.2s,background 0.3s;
+}
+
+.search-box input:focus{
+    outline:none;
+    border-color:var(--input-focus);
+}
+
+.search-icon{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--completed-color);
+    font-size:15px;
+    pointer-events:none;
+}
+
+/* ──────────── ADD TASK FORM ──────────── */
+.add-form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.form-row{
+    display:flex;
+    gap:8px;
+}
+
+.add-form input[type="text"],
+.add-form input[type="date"],
+.add-form select{
+    flex:1;
+    padding:10px 12px;
+    border:1.5px solid var(--input-border);
+    border-radius:10px;
+    background:var(--container-bg);
+    color:var(--text);
+    font-size:0.9rem;
+    transition:border-color 0.2s,background 0.3s;
+}
+
+.add-form input:focus,
+.add-form select:focus{
+    outline:none;
+    border-color:var(--input-focus);
+}
+
+.add-form select option{
+    background:var(--container-bg);
+    color:var(--text);
+}
+
+.btn-add{
+    padding:10px 18px;
+    background:var(--button-bg);
+    color:var(--button-text);
+    border:none;
+    border-radius:10px;
+    font-size:0.9rem;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:opacity 0.2s,transform 0.1s;
+}
+
+.btn-add:hover{opacity:0.9;}
+.btn-add:active{transform:scale(0.97);}
+
+/* ──────────── FILTER TABS ──────────── */
+.filter-row{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+
+.filter-btn{
+    padding:5px 12px;
+    border:1.5px solid var(--input-border);
+    border-radius:20px;
+    background:transparent;
+    color:var(--text);
+    font-size:0.78rem;
+    font-weight:500;
+    cursor:pointer;
+    transition:all 0.2s;
+}
+
+.filter-btn.active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+}
+
+/* ──────────── STATS ──────────── */
+.stats{
+    font-size:0.78rem;
+    color:var(--completed-color);
+    margin-bottom:12px;
+}
+
+/* ──────────── TASK LIST ──────────── */
+ul{list-style:none;}
+
+li.task-item{
+    padding:12px 12px 12px 14px;
+    margin-bottom:8px;
+    background:var(--li-bg);
+    border:1.5px solid var(--li-border);
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    border-left:4px solid transparent;
+    transition:background 0.2s,opacity 0.2s,border-color 0.2s,transform 0.15s;
+}
+
+li.task-item:hover{
+    transform:translateY(-1px);
+    box-shadow:0 2px 8px var(--shadow);
+}
+
+.task-main{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* ──────────── DRAG HANDLE ──────────── */
+.drag-handle{
+    cursor:grab;
+    color:var(--completed-color);
+    font-size:14px;
+    user-select:none;
+    flex-shrink:0;
+}
+
+li.dragging{opacity:0.4;cursor:grabbing;}
+li.drag-over{border-top:2px solid var(--accent);}
+
+/* ──────────── CHECKBOX ──────────── */
+.check-wrap{flex-shrink:0;}
+
+.check-wrap input[type="checkbox"]{
+    width:18px;
+    height:18px;
+    accent-color:var(--accent);
+    cursor:pointer;
+}
+
+/* ──────────── TASK BODY ──────────── */
+.task-body{flex:1;min-width:0;}
+
+.task-text{
+    font-size:0.95rem;
+    font-weight:500;
+    word-break:break-word;
+    cursor:pointer;
+    transition:color 0.2s;
+}
+
+.task-text.completed{
+    text-decoration:line-through;
+    color:var(--completed-color);
+    font-weight:400;
+}
+
+mark.hl{
+    background:var(--search-highlight);
+    border-radius:2px;
+    padding:0 1px;
+}
+
+/* ──────────── TASK META (category + due date) ──────────── */
+.task-meta{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    font-size:0.72rem;
+    margin-top:2px;
+}
+
+.cat-badge{
+    padding:2px 8px;
+    border-radius:20px;
+    font-size:0.7rem;
+    font-weight:600;
+    text-transform:capitalize;
+    color:#fff;
+}
+
+.cat-work    {background:var(--category-work);}
+.cat-personal{background:var(--category-personal);}
+.cat-shopping{background:var(--category-shopping);}
+.cat-health  {background:var(--category-health);}
+.cat-other   {background:var(--category-other);}
+
+.due-label{
+    font-size:0.72rem;
+    padding:2px 7px;
+    border-radius:20px;
+    font-weight:500;
+}
+
+.due-normal {background:var(--accent-light);color:var(--accent);}
+.due-soon   {background:#fff3e0;color:var(--due-soon);}
+.due-overdue{background:#ffe5e8;color:var(--overdue);}
+
+body.dark .due-soon   {background:#2a1f00;}
+body.dark .due-overdue{background:#2a0009;}
+
+/* ──────────── TASK ACTIONS ──────────── */
+.task-actions{
+    display:flex;
+    gap:6px;
+    flex-shrink:0;
+    align-items:center;
+}
+
+.btn-edit{
+    background:var(--accent-light);
+    color:var(--accent);
+    border:none;
+    border-radius:8px;
+    padding:5px 10px;
+    font-size:0.78rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity 0.2s;
+}
+.btn-edit:hover{opacity:0.8;}
+
+.delete-btn{
+    background:var(--delete-bg);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:5px 10px;
+    font-size:0.78rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:opacity 0.2s;
+}
+.delete-btn:hover{opacity:0.85;}
+
+/* ──────────── INLINE EDIT ROW ──────────── */
+.edit-row{
+    display:flex;
+    gap:6px;
+    margin-top:4px;
+    flex-wrap:wrap;
+}
+
+.edit-row input[type="text"],
+.edit-row input[type="date"],
+.edit-row select{
+    flex:1;
+    min-width:80px;
+    padding:6px 10px;
+    border:1.5px solid var(--input-focus);
+    border-radius:8px;
+    background:var(--container-bg);
+    color:var(--text);
+    font-size:0.85rem;
+}
+
+.edit-row input:focus,
+.edit-row select:focus{outline:none;}
+
+.btn-save{
+    padding:6px 12px;
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:0.82rem;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.btn-cancel{
+    padding:6px 12px;
+    background:var(--li-border);
+    color:var(--text);
+    border:none;
+    border-radius:8px;
+    font-size:0.82rem;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ──────────── CATEGORY LEFT BORDER ──────────── */
+li.task-item[data-cat="work"]    {border-left-color:var(--category-work);}
+li.task-item[data-cat="personal"]{border-left-color:var(--category-personal);}
+li.task-item[data-cat="shopping"]{border-left-color:var(--category-shopping);}
+li.task-item[data-cat="health"]  {border-left-color:var(--category-health);}
+li.task-item[data-cat="other"]   {border-left-color:var(--category-other);}
+
+/* ──────────── EMPTY STATE ──────────── */
+.empty-msg{
+    text-align:center;
+    padding:30px 0;
+    color:var(--completed-color);
+    font-size:0.9rem;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="header-row">
+        <h1>📝 To Do List</h1>
+        <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks…" oninput="renderTasks()">
+    </div>
+
+    <!-- Add Task Form -->
+    <div class="add-form">
+        <div class="form-row">
+            <input type="text" id="taskInput" placeholder="Enter task…" onkeydown="if(event.key==='Enter')addTask()">
+            <button class="btn-add" onclick="addTask()">+ Add</button>
+        </div>
+        <div class="form-row">
+            <select id="categoryInput">
+                <option value="other">📌 Category</option>
+                <option value="work">💼 Work</option>
+                <option value="personal">🙂 Personal</option>
+                <option value="shopping">🛒 Shopping</option>
+                <option value="health">❤️ Health</option>
+                <option value="other">🔖 Other</option>
+            </select>
+            <input type="date" id="dueDateInput" title="Due date">
+        </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-row">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
+        <button class="filter-btn" onclick="setFilter('completed',this)">Done</button>
+        <button class="filter-btn" onclick="setFilter('work',this)">💼</button>
+        <button class="filter-btn" onclick="setFilter('personal',this)">🙂</button>
+        <button class="filter-btn" onclick="setFilter('shopping',this)">🛒</button>
+        <button class="filter-btn" onclick="setFilter('health',this)">❤️</button>
+    </div>
+
+    <div class="stats" id="statsBar"></div>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
